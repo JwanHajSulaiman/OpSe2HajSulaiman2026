@@ -6,9 +6,13 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import fileCreatorsHajSulaiman.ConcreteReaderCreatorHajSulaiman;
+import fileCreatorsHajSulaiman.ReaderCreatorHajSulaiman;
+import fileCreatorsHajSulaiman.ReaderProductHajSulaiman;
+
 public class AutoModel {
 
-	Auto auto;
+	private Auto auto;
 
 	public AutoModel() {
 
@@ -22,11 +26,13 @@ public class AutoModel {
 		this.auto = auto;
 	}
 
-	public void leseAusDatei() throws IOException {
-		BufferedReader ein = new BufferedReader(new FileReader("Auto.csv"));
-		String[] zeile = ein.readLine().split(";");
+	public void leseAusDatei(String typ) throws IOException {
+		ReaderCreatorHajSulaiman creator = new ConcreteReaderCreatorHajSulaiman();
+		
+		ReaderProductHajSulaiman reader = creator.factoryMethod(typ);
+		String[] zeile = reader.leseAusDatei();
 		this.setAuto(new Auto(zeile[0], zeile[1], zeile[2], Float.parseFloat(zeile[3]), zeile[4].split("_")));
-		ein.close();
+		reader.schliesseDatei();
 	}
 
 	public void schreibeAutoInCsvDatei() throws IOException {

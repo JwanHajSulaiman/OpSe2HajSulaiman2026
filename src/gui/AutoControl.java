@@ -8,8 +8,8 @@ import javafx.stage.Stage;
 
 public class AutoControl {
 
-	AutoModel model;
-	AutoView view;
+	private AutoModel model;
+	private AutoView view;
 
 	public AutoControl(Stage primaryStage) {
 		model = new AutoModel();
@@ -29,14 +29,10 @@ public class AutoControl {
 
 	public void leseAusDatei(String typ) {
 		try {
-			if ("csv".equals(typ)) {
 
-				model.leseAusDatei();
+				model.leseAusDatei(typ);
 				view.zeigeInformationsfensterAn("Das Auto wurde gelesen!");
 
-			} else {
-				view.zeigeInformationsfensterAn("Noch nicht implementiert!");
-			}
 		} catch (IOException exc) {
 			view.zeigeFehlermeldungsfensterAn("IOException beim Lesen!");
 		} catch (Exception exc) {

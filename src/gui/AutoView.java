@@ -20,8 +20,8 @@ import ownUtil.MeldungsfensterAnzeiger;
 
 public class AutoView {
 
-	AutoModel model;
-	AutoControl control;
+	private AutoModel model;
+	private AutoControl control;
 
 	public AutoView(Stage primaryStage, AutoModel model, AutoControl control) {
 
