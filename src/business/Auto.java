@@ -9,6 +9,9 @@ public class Auto {
 	private String[] vermietetVonBis;
 
 	public Auto(String kennzeichen, String typ, String modell, float tagespreis, String[] vermietetVonBis) {
+		if (vermietetVonBis == null) {
+			throw new IllegalArgumentException("Vermietungszeiträume fehlen!");
+		}
 		this.kennzeichen = kennzeichen;
 		this.typ = typ;
 		this.modell = modell;

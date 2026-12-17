@@ -1,5 +1,6 @@
 package gui.guiAutos;
 
+import business.Auto;
 import business.AutoModel;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -154,17 +155,17 @@ public class AutoView implements Observer {
 				control.leseAusDatei("txt");
 			}
 		});
-		mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				control.schreibeAutoInCsvDatei();
-			}
-		});
+
+		mnItmCsvExport.setOnAction(e -> control.schreibeAutoInCsvDatei());
+
 	}
 
 	private void zeigeAutosAn() {
-		if (this.model.getAuto() != null) {
-			txtAnzeige.setText(this.model.getAuto().gibAutoZurueck(' '));
+		if (this.model.getAutos().size() > 0) {
+			StringBuffer text = new StringBuffer();
+			for (Auto auto : this.model.getAutos())
+				text.append(auto.gibAutoZurueck(' ') + '\n');
+			txtAnzeige.setText(text.toString());
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde kein Auto aufgenommen!");
 		}
@@ -177,7 +178,7 @@ public class AutoView implements Observer {
 	public void zeigeFehlermeldungsfensterAn(String meldung) {
 		new MeldungsfensterAnzeiger(AlertType.ERROR, "Fehler", meldung).zeigeMeldungsfensterAn();
 	}
-	
+
 	@Override
 	public void update() {
 		zeigeAutosAn();

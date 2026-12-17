@@ -5,7 +5,6 @@ import java.io.IOException;
 import business.Auto;
 import business.AutoModel;
 import javafx.stage.Stage;
-import ownUtil.Observer;
 
 public class AutoControl  {
 
@@ -21,7 +20,7 @@ public class AutoControl  {
 	public void nehmeAutoAuf(String kennzeichen, String typ, String modell, float preis, String[] vonBis) {
 		try {
 
-			model.setAuto(new Auto(kennzeichen, typ, modell, preis, vonBis));
+			model.addAuto(new Auto(kennzeichen, typ, modell, preis, vonBis));
 			// view.zeigeInformationsfensterAn("Das Auto wurde aufgenommen!");
 
 		} catch (Exception exc) {

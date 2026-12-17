@@ -1,17 +1,10 @@
 package gui.Fuhrpark;
 
+import business.Auto;
 import business.AutoModel;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
@@ -61,8 +54,11 @@ public class FuhrparkView implements Observer {
 	}
 
 	private void zeigeAutosAn() {
-		if (this.model.getAuto() != null) {
-			txtAnzeige.setText(this.model.getAuto().gibAutoZurueck(' '));
+		if (this.model.getAutos().size() > 0) {
+			StringBuffer text = new StringBuffer();
+			for (Auto auto : this.model.getAutos())
+				text.append(auto.gibAutoZurueck(' ') + '\n');
+			txtAnzeige.setText(text.toString());
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde kein Auto aufgenommen!");
 		}
